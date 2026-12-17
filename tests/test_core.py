@@ -64,3 +64,23 @@ def test_find_start_codon_found():
 
 def test_find_start_codon_missing():
     assert find_start_codon('CCCC') is None
+from pathlib import Path
+DATA = Path(__file__).parent / 'data' / 'insulin.txt'
+
+def load_insulin():
+    return clean_sequence(DATA.read_text())
+
+def test_insulin_length():
+    assert len(load_insulin()) == 465
+
+def test_insulin_counts():
+    assert count_bases(load_insulin()) == {'A': 91, 'C': 156, 'G': 141, 'T': 77}
+
+def test_insulin_gc():
+    assert gc_content(load_insulin()) == pytest.approx(63.87, abs=0.01)
+
+def test_insulin_reverse_complement_start():
+    assert reverse_complement(load_insulin()).startswith('GCTGGTTCAAGGGC')
+
+def test_insulin_first_atg():
+    assert find_start_codon(load_insulin()) == 59
