@@ -1,5 +1,5 @@
 import pytest
-from seqtool.core import gc_content
+from seqtool.core import gc_content, validate 
 
 def test_gc_content_half():
     assert gc_content('ATGC') == 50.0
@@ -16,4 +16,11 @@ def test_gc_content_one_third():
 def test_gc_content_empty_raises():
     with pytest.raises(ValueError):
         gc_content('')
+
+def test_validate_reports_bad_letter_and_position():
+    with pytest.raises(ValueError) as error:
+        validate('ATGCXTAG')
+    assert 'X' in str(error.value)
+    assert '4' in str(error.value)
+
 
